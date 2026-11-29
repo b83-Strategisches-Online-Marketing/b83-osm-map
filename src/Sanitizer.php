@@ -255,8 +255,15 @@ final class Sanitizer {
 	 * @param array<string,mixed> $input Rohwerte der Einstellungen.
 	 * @return array<string,mixed>
 	 */
+	/** API-Schlüssel: nur Buchstaben, Ziffern, Unterstrich, Bindestrich, Punkt. */
+	public static function api_key( mixed $value ): string {
+		$value = is_scalar( $value ) ? trim( (string) $value ) : '';
+		return substr( (string) preg_replace( '/[^A-Za-z0-9_.\-]/', '', $value ), 0, 128 );
+	}
+
 	public static function settings( array $input ): array {
 		return array(
+			'carto_key'           => self::api_key( $input['carto_key'] ?? '' ),
 			'design'              => self::design( (array) ( $input['design'] ?? array() ), false ),
 			'purge_cache'         => self::bool( $input['purge_cache'] ?? '1' ) ?? '1',
 			'delete_on_uninstall' => self::bool( $input['delete_on_uninstall'] ?? '0' ) ?? '0',

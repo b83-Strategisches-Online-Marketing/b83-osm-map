@@ -74,11 +74,20 @@ Die vollständige Liste mit Icons steht im Backend unter **b83 → OpenStreetMap
 | Stil | Anbieter | Hinweis |
 |---|---|---|
 | OpenStreetMap Standard / Deutschland | OSMF / FOSSGIS | für normalen Website-Verkehr gedacht ([Tile Usage Policy](https://operations.osmfoundation.org/policies/tiles/)) |
-| CARTO Voyager / Positron / Dark Matter | CARTO | kostenlos nur eingeschränkt – bei gewerblicher Nutzung mit viel Verkehr Bedingungen prüfen |
+| CARTO Voyager / Positron / Dark Matter | CARTO | API-Schlüssel nötig (kostenlos, gewerblich bis 1 Million Kachelabrufe im Monat). Ohne Schlüssel zeigt das Plugin OpenStreetMap Standard |
 | OpenTopoMap | OpenTopoMap | ehrenamtlich betrieben, ideal für Wander-/Bergkarten |
 | Satellit | Esri | Nutzungsbedingungen von Esri beachten |
 
 Die **Farbfilter** (Graustufen, Gedämpft, Warm, Dunkel) arbeiten mit CSS auf den OSM-Kacheln und brauchen keinen weiteren Anbieter.
+
+### CARTO-API-Schlüssel
+Seit 25.9.2026 liefert CARTO ohne Schlüssel nur noch einen leeren Hinweis statt der Karte. Den Schlüssel gibt es kostenlos unter carto.com/basemaps/apikey. Eintragen unter **b83 → OpenStreetMap → Design → Allgemein** oder für alle Fälle in der `wp-config.php`:
+
+```php
+define( 'B83_OSM_CARTO_KEY', 'dein-schluessel' );
+```
+
+Fehlt der Schlüssel, zeigen Karten mit einem CARTO-Stil OpenStreetMap Standard, und der Stilwechsler bietet die CARTO-Stile nicht an.
 
 ## Datenschutz
 Leaflet, CSS, JavaScript und Icons liegen auf der eigenen Website. Die Kartenkacheln lädt der Browser vom gewählten Anbieter – dabei wird die IP-Adresse übertragen. Den Anbieter in der Datenschutzerklärung nennen oder **„Karte erst nach Klick laden“** aktivieren. Die Adresssuche (Nominatim) läuft ausschließlich über den Server der Website, nie über die Besucher, und jede Adresse wird nur einmal abgefragt.

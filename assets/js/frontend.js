@@ -51,6 +51,9 @@
 		if ( layer.subdomains ) {
 			options.subdomains = layer.subdomains;
 		}
+		if ( layer.maxNativeZoom ) {
+			options.maxNativeZoom = layer.maxNativeZoom;
+		}
 		return L.tileLayer( layer.url, options );
 	}
 

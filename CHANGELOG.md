@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.3.0 – 2026-11-29
+
+### Neu
+- Feld für den CARTO-API-Schlüssel (Design → Allgemein) oder Konstante `B83_OSM_CARTO_KEY` in der `wp-config.php`
+
+### Behoben
+- Karten mit den Stilen Modern, Hell und Dunkel (CARTO) blieben seit 25.9.2026 leer, weil CARTO einen API-Schlüssel verlangt. Ohne Schlüssel zeigen sie jetzt OpenStreetMap Standard, der Stilwechsler lässt die CARTO-Stile dann weg
+- CARTO-Kacheln werden über Zoomstufe 18 hinaus vergrößert statt neu geladen, wie CARTO es vorgibt
+
 ## 1.2.1 – 2026-11-01
 
 ### Behoben

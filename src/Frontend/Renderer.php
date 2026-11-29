@@ -172,11 +172,15 @@ final class Renderer {
 	private function config( array $markers, array $design ): array {
 		$layers = array();
 		if ( '1' === $design['layer_switch'] ) {
-			foreach ( Layers::choices() as $key => $label ) {
+			foreach ( Layers::all() as $key => $layer ) {
+				// CARTO-Stile ohne Schlüssel nicht anbieten (wären nur OpenStreetMap doppelt).
+				if ( ! Layers::usable( $layer ) ) {
+					continue;
+				}
 				$layers[] = array(
 					'key'   => $key,
-					'label' => $label,
-				) + Layers::for_js( $key );
+					'label' => $layer['label'],
+				) + Layers::for_js( (string) $key );
 			}
 		}
 

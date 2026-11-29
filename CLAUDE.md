@@ -123,6 +123,7 @@ Kontakt in Doku und Support-Texten: office@b83.at
 - Verallgemeinert aus einer früheren Einbindung auf abtenau-info.at. Diese nutzte das Leaflet von Toolset Maps und wäre ohne Toolset kaputtgegangen. Das Plugin bringt Leaflet und die Font-Awesome-Pins deshalb selbst mit.
 - Geocoding nur serverseitig über Nominatim, dauerhaft zwischengespeichert und mit Mengenbegrenzung pro Anfrage.
 - Die Kartenkacheln übertragen die IP-Adresse an die Kachel-Server. OSM gehört deshalb in die Datenschutzerklärung. Optional lädt die Karte erst nach Zustimmung.
+- CARTO braucht seit 25.9.2026 einen API-Schlüssel (`?key=`), gewerblich gratis bis 1 Mio. Kachelabrufe/Monat. Schlüssel in den Einstellungen (`carto_key`) oder Konstante `B83_OSM_CARTO_KEY`. Ohne Schlüssel fallen CARTO-Stile auf OSM Standard zurück (seit 1.3.0). OSM-Tile-Policy: kommerzielle Dienste müssen mit Entzug rechnen, vor einem Verkauf eigenen oder vertraglichen Kachelanbieter klären. Esri-Bedingungen vor kommerziellem Einsatz prüfen.
 
 ### Bekannte Eigenheiten
 - WordPress verschluckt Inhalt nach einem `[b83_osm id="…"]` mit verschachtelten Markern, wenn kurze Shortcodes nicht geschlossen sind. Im README dokumentiert: kurze Shortcodes mit `/]` schließen.

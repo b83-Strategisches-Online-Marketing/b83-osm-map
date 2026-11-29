@@ -158,7 +158,7 @@ final class AdminPage {
 					'iconInherit'     => __( 'Standard', 'b83-osm-map' ),
 					'iconSearch'      => __( 'Icon suchen …', 'b83-osm-map' ),
 					'linkUrl'         => __( 'Link-Adresse (https://…):', 'b83-osm-map' ),
-					'noteCarto'       => __( 'CARTO: kostenlos nur eingeschränkt – für gewerbliche Websites mit viel Verkehr die Nutzungsbedingungen von CARTO prüfen.', 'b83-osm-map' ),
+					'noteCarto'       => __( 'CARTO: braucht einen API-Schlüssel (Design → Allgemein). Gewerblich kostenlos bis 1 Million Kachelabrufe im Monat.', 'b83-osm-map' ),
 					'noteTopo'        => __( 'OpenTopoMap: ideal für Wander- und Bergkarten; wird ehrenamtlich betrieben und lädt manchmal langsamer.', 'b83-osm-map' ),
 					'noteEsri'        => __( 'Esri: Nutzungsbedingungen von Esri beachten.', 'b83-osm-map' ),
 				),
@@ -596,6 +596,14 @@ final class AdminPage {
 			echo '<br><span class="description">' . esc_html( sprintf( __( 'Erkannt: %s', 'b83-osm-map' ), $cache ) ) . '</span>';
 		}
 		echo '</p>';
+		echo '<p><label for="b83-osm-carto-key"><strong>' . esc_html__( 'CARTO-API-Schlüssel', 'b83-osm-map' ) . '</strong></label><br>';
+		if ( defined( 'B83_OSM_CARTO_KEY' ) ) {
+			echo '<span class="description">' . esc_html__( 'Der Schlüssel ist in der wp-config.php als B83_OSM_CARTO_KEY hinterlegt.', 'b83-osm-map' ) . '</span>';
+		} else {
+			echo '<input type="text" class="regular-text code" id="b83-osm-carto-key" name="carto_key" maxlength="128" autocomplete="off" value="' . esc_attr( $settings['carto_key'] ) . '"><br>';
+			echo '<span class="description">' . esc_html__( 'Nur für die Stile Modern, Hell und Dunkel (CARTO). Kostenlos unter carto.com/basemaps/apikey, für gewerbliche Websites bis 1 Million Kachelabrufe im Monat. Ohne Schlüssel zeigen diese Stile OpenStreetMap Standard.', 'b83-osm-map' ) . '</span>';
+		}
+		echo '</p>';
 		echo '<p><label class="b83-osm-check"><input type="hidden" name="delete_on_uninstall" value="0"><input type="checkbox" name="delete_on_uninstall" value="1"' . checked( '1', $settings['delete_on_uninstall'], false ) . '> ';
 		echo esc_html__( 'Beim Löschen des Plugins alle Karten und Einstellungen entfernen', 'b83-osm-map' ) . '</label></p>';
 		echo '</div>';
@@ -762,6 +770,7 @@ final class AdminPage {
 		$this->repository->save_settings(
 			array(
 				'design'              => isset( $_POST['design'] ) && is_array( $_POST['design'] ) ? wp_unslash( $_POST['design'] ) : array(),
+				'carto_key'           => wp_unslash( $_POST['carto_key'] ?? '' ),
 				'purge_cache'         => wp_unslash( $_POST['purge_cache'] ?? '0' ),
 				'delete_on_uninstall' => wp_unslash( $_POST['delete_on_uninstall'] ?? '0' ),
 			)
